@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spyridon Katsoudas – Computational hemodynamics &amp; applied mathematics</title>
+  <meta name="description" content="Spyridon Katsoudas, PhD candidate in Applied Mathematics at the University of Ioannina. Patient-specific CFD of abdominal aortic aneurysms, wall shear stress topology, turbulence and machine learning for blood flow." />
+  <link rel="canonical" href="https://spyridonkatsoudas.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Spyridon Katsoudas – Computational hemodynamics" />
+  <meta property="og:description" content="Patient-specific CFD of abdominal aortic aneurysms, wall shear stress topology and machine learning for blood flow. University of Ioannina." />
+  <meta property="og:url" content="https://spyridonkatsoudas.github.io/" />
+  <meta property="og:image" content="https://spyridonkatsoudas.github.io/assets/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fonts/stix-two-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/stix-two-text-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Spyridon Katsoudas",
+    "jobTitle": "PhD Candidate in Applied Mathematics",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "University of Ioannina" },
+    "email": "mailto:spyroskatsoudas@gmail.com",
+    "url": "https://spyridonkatsoudas.github.io/",
+    "sameAs": [
+      "https://scholar.google.gr/citations?user=XoU7ruMAAAAJ",
+      "https://orcid.org/0009-0006-7700-7261",
+      "https://www.scopus.com/authid/detail.uri?authorId=60246105400",
+      "https://www.linkedin.com/in/spyridon-katsoudas-6b776a258/"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a href="#top" class="wordmark">Spyridon Katsoudas</a>
+      <button class="menu-button" id="menu-button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <a href="#research">Research</a>
+        <a href="#motion">Simulations</a>
+        <a href="#publications">Publications</a>
+        <a href="#cv">CV</a>
+        <a href="#contact">Contact</a>
+        <a href="assets/CV_Spyridon_Katsoudas.pdf" class="nav-cv" target="_blank" rel="noopener">Download CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Intro -->
+    <section class="intro" id="top">
+      <div class="wrap intro-grid">
+        <div class="intro-text">
+          <h1>Spyridon Katsoudas</h1>
+          <p class="intro-role">PhD candidate in Applied Mathematics, University of Ioannina</p>
+          <p class="intro-bio">
+            I simulate blood flow in patient-specific abdominal aortic aneurysms and study how the shape of a vessel
+            drives the shear stress on its wall. My work combines finite-volume CFD, multiscale boundary conditions,
+            vector-field topology and machine learning, under the supervision of
+            <a href="https://scholar.google.com/citations?user=quIa-SMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Prof. Michalis Xenos</a>.
+            I have also worked as a visiting researcher with the biomedical engineering group at Politecnico di Torino.
+          </p>
+          <div class="intro-actions">
+            <a class="button button-solid" href="assets/CV_Spyridon_Katsoudas.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+            <a class="button" href="mailto:spyroskatsoudas@gmail.com">Email me</a>
+          </div>
+          <ul class="profile-links" aria-label="Academic profiles">
+            <li><a href="https://scholar.google.gr/citations?user=XoU7ruMAAAAJ&amp;hl=el" target="_blank" rel="noopener">Google Scholar</a></li>
+            <li><a href="https://orcid.org/0009-0006-7700-7261" target="_blank" rel="noopener">ORCID</a></li>
+            <li><a href="https://www.scopus.com/authid/detail.uri?authorId=60246105400" target="_blank" rel="noopener">Scopus</a></li>
+            <li><a href="https://www.linkedin.com/in/spyridon-katsoudas-6b776a258/" target="_blank" rel="noopener">LinkedIn</a></li>
+          </ul>
+        </div>
+        <dl class="intro-facts">
+          <div><dt>Journal articles</dt><dd>6</dd></div>
+          <div><dt>Book chapters</dt><dd>5</dd></div>
+          <div><dt>Conferences</dt><dd>8</dd></div>
+          <div><dt>Funding</dt><dd>€15,973</dd></div>
+        </dl>
+      </div>
+
+      <figure class="flow-band" aria-labelledby="flow-caption">
+        <canvas id="flow-canvas" role="img" aria-label="Animated particles flowing through a vessel with an aneurysmal bulge, pulsing with each heartbeat"></canvas>
+        <figcaption class="wrap flow-caption">
+          <button class="flow-toggle" id="flow-toggle" type="button" aria-pressed="false">Pause</button>
+          <p id="flow-caption">
+            Illustrative pulsatile flow through an aneurysmal segment. Tracers are coloured by speed; during diastole a
+            recirculation zone forms inside the sac.
+          </p>
+          <div class="flow-legend" aria-hidden="true">
+            <span class="legend-label">slow</span>
+            <span class="colorbar"></span>
+            <span class="legend-label">fast</span>
+          </div>
+          <div class="flow-wave" aria-hidden="true">
+            <svg id="flow-wave" viewBox="0 0 160 52" width="160" height="52">
+              <path id="flow-wave-path" d="" />
+              <circle id="flow-wave-dot" r="3.2" cx="0" cy="0" />
+            </svg>
+            <span class="legend-label">inflow Q(t)</span>
+          </div>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- Research -->
+    <section class="section" id="research" aria-labelledby="research-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="research-title">Research</h2>
+          <p>Five lines of work, each linked to the papers it produced. Select a figure to enlarge it.</p>
+        </div>
+
+        <div class="projects">
+          <article class="project">
+            <figure class="project-figure">
+              <button class="figure-button" type="button" data-lightbox="assets/images/pof_streamlines.webp" data-caption="Systolic velocity streamlines in a patient-specific abdominal aortic aneurysm (Physics of Fluids, 2026).">
+                <img src="assets/images/pof_streamlines.webp" alt="Velocity streamlines inside a patient-specific abdominal aortic aneurysm, showing a large recirculating vortex in the sac" width="762" height="1140" />
+              </button>
+              <button class="figure-button" type="button" data-lightbox="assets/images/pof_tawss.webp" data-caption="Time-averaged wall shear stress (TAWSS) on the same aneurysm.">
+                <img src="assets/images/pof_tawss.webp" alt="Time-averaged wall shear stress map on the aneurysm wall" width="762" height="1140" loading="lazy" />
+              </button>
+            </figure>
+            <div class="project-text">
+              <h3>How aneurysm shape drives wall shear stress</h3>
+              <p class="project-papers"><em>Physics of Fluids</em> 38(3), 2026 &ensp; <em>Cardiovascular Engineering and Technology</em>, 2026</p>
+              <p>
+                Patient-specific CFD in SimVascular on 74 abdominal aortas, one of the largest cohorts of its kind, with
+                outlet conditions tuned through a 0D–1D model of the circulation. From each model I extract TAWSS, OSI,
+                RRT and LNH together with diameter, curvature and torsion, and test which geometric features predict
+                adverse shear. Large sacs show higher residence time, larger recirculation zones and lower shear.
+                A companion study compares aneurysmal and healthy aortas.
+              </p>
+              <p class="project-methods">SimVascular, 0D–1D–3D coupling, RCR tuning, statistical analysis. Funded by the SAFE-AORTA project.</p>
+              <button class="button button-small" type="button" data-project="aaa">View all 7 figures</button>
+            </div>
+          </article>
+
+          <article class="project">
+            <figure class="project-figure project-figure-wide">
+              <button class="figure-button" type="button" data-lightbox="assets/images/topo_rrt_tsvi.webp" data-caption="Relative residence time (RRT, top) and Topological Shear Variation Index (TSVI, bottom) on three aneurysms, front and back views.">
+                <img src="assets/images/topo_rrt_tsvi.webp" alt="Three aneurysm models seen from front and back, coloured by relative residence time in the top row and by the Topological Shear Variation Index in the bottom row" width="1200" height="734" loading="lazy" />
+              </button>
+            </figure>
+            <div class="project-text">
+              <h3>Wall shear stress topology and thrombus growth</h3>
+              <p class="project-papers">With the biomedical engineering group at Politecnico di Torino; presented at FLOW 2026 and the Third Congress of Greek Mathematicians</p>
+              <p>
+                I analyse the topological skeleton of the wall shear stress field: its fixed points and the Topological
+                Shear Variation Index (TSVI), which marks where near-wall flow contracts and expands. These maps are
+                compared with measured intraluminal thrombus growth. During my second stay in Turin I also worked on
+                initialisation strategies that reduce how many cardiac cycles a patient-specific simulation needs.
+              </p>
+              <p class="project-methods">Vector-field topology, TSVI, SimVascular, ParaView.</p>
+              <button class="button button-small" type="button" data-project="topology">View all 6 figures</button>
+            </div>
+          </article>
+
+          <article class="project">
+            <figure class="project-figure project-figure-wide">
+              <button class="figure-button" type="button" data-lightbox="assets/images/evar_3d_wss.webp" data-caption="TAWSS after fenestrated (A) and branched (B) endovascular repair, with the superior mesenteric (SMA) and renal arteries (RRA, LRA).">
+                <img src="assets/images/evar_3d_wss.webp" alt="Two repaired aortas with their visceral and renal branches, coloured by time-averaged wall shear stress" width="1039" height="583" loading="lazy" />
+              </button>
+            </figure>
+            <div class="project-text">
+              <h3>Blood flow after endovascular aneurysm repair</h3>
+              <p class="project-papers"><em>Mathematics</em> 13(9), 2025 &ensp; <em>Journal of Clinical Medicine</em> 15(5), 2026</p>
+              <p>
+                Multiscale simulations of the aorta and its visceral and renal branches after fenestrated, branched and
+                chimney endovascular repair, in collaboration with vascular surgeons. The studies compare how each
+                stent-graft configuration changes velocity and shear in the target arteries.
+              </p>
+              <p class="project-methods">Multiscale CFD, bifurcating arteries, fEVAR, bEVAR and chEVAR.</p>
+              <button class="button button-small" type="button" data-project="evar">View all 3 figures</button>
+            </div>
+          </article>
+
+          <article class="project">
+            <figure class="project-figure project-figure-wide">
+              <button class="figure-button" type="button" data-lightbox="assets/images/ann_curved_velocity.webp" data-caption="Velocity predicted by the neural network (top) against the CFD solution (bottom) in a curved stenotic artery.">
+                <img src="assets/images/ann_curved_velocity.webp" alt="Two plots of a V-shaped stenotic artery coloured by velocity: neural network prediction above, CFD below" width="778" height="554" loading="lazy" />
+              </button>
+            </figure>
+            <div class="project-text">
+              <h3>Neural networks for pulsatile flow in stenotic arteries</h3>
+              <p class="project-papers"><em>Meccanica</em> 61, 93 (2026) &ensp; 1st HICOMP Conference, Rhodes, 2025</p>
+              <p>
+                A multilayer perceptron with two hidden layers of 256 neurons learns velocity and pressure from
+                space, time and Reynolds number, trained on finite-volume CFD of straight and curved stenoses with
+                11-fold cross-validation. Once trained, it reproduces the flow field at a fraction of the cost of a
+                new simulation.
+              </p>
+              <p class="project-methods">Python, finite-volume CFD, surrogate modelling.</p>
+              <button class="button button-small" type="button" data-project="ml">View all 4 figures</button>
+            </div>
+          </article>
+
+          <article class="project">
+            <figure class="project-figure project-figure-wide">
+              <button class="figure-button" type="button" data-lightbox="assets/images/mhd_re_comparison.webp" data-caption="Reattachment length behind a backward-facing step against Reynolds number, with and without a magnetic field.">
+                <img src="assets/images/mhd_re_comparison.webp" alt="Line chart of reattachment length against Reynolds number from 100 to 800; the magnetohydrodynamic curve stays well below the hydrodynamic one" width="1200" height="648" loading="lazy" />
+              </button>
+            </figure>
+            <div class="project-text">
+              <h3>Magnetohydrodynamic and turbulent separated flows</h3>
+              <p class="project-papers"><em>Mathematics</em> 13(18), 2025 &ensp; book chapters on boundary layers and turbulence</p>
+              <p>
+                A finite-volume solver coupled with Levenberg–Marquardt optimisation, used to benchmark hydrodynamic and
+                MHD flow over backward-facing steps. A magnetic field shortens the recirculation zone sharply: at
+                Re&nbsp;=&nbsp;800 the reattachment length falls from 11.55 to 6.30 step heights.
+              </p>
+              <p class="project-methods">Finite volume method, Levenberg–Marquardt, MHD, turbulence modelling.</p>
+              <button class="button button-small" type="button" data-project="mhd">View all 3 figures</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Animations -->
+    <section class="section section-tint" id="motion" aria-labelledby="motion-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="motion-title">Simulations in motion</h2>
+          <p>Time-resolved results from three patient-specific aneurysms (B2-P1, B2-P6, B2-P7) over one cardiac cycle.</p>
+        </div>
+        <div class="motion-grid">
+          <figure class="motion-item">
+            <button class="figure-button" type="button" data-lightbox="assets/animations/aaa_3d_flow.webp" data-caption="Pulsatile velocity streamlines in three patient-specific aneurysms, synchronised with the inflow waveform.">
+              <img src="assets/animations/aaa_3d_flow.webp" alt="Animated streamlines in three aneurysms, intensifying at peak systole" width="800" height="410" loading="lazy" />
+            </button>
+            <figcaption><strong>Streamlines.</strong> Velocity streamlines through the cycle, with the inflow waveform marking the current instant.</figcaption>
+          </figure>
+          <figure class="motion-item">
+            <button class="figure-button" type="button" data-lightbox="assets/animations/aaa_slice_flow.webp" data-caption="Velocity magnitude on a longitudinal section of the same three aneurysms.">
+              <img src="assets/animations/aaa_slice_flow.webp" alt="Animated velocity magnitude on sections through three aneurysms" width="800" height="410" loading="lazy" />
+            </button>
+            <figcaption><strong>Velocity on a section.</strong> The systolic jet enters the sac, breaks up and leaves slow recirculating flow behind.</figcaption>
+          </figure>
+          <figure class="motion-item">
+            <button class="figure-button" type="button" data-lightbox="assets/animations/aaa_hemodynamics_loop.webp" data-caption="Wall shear stress vectors on an aneurysm, drawn with line integral convolution and coloured by magnitude.">
+              <img src="assets/animations/aaa_hemodynamics_loop.webp" alt="Animated texture of wall shear stress directions on an aneurysm surface, coloured by magnitude" width="640" height="506" loading="lazy" />
+            </button>
+            <figcaption><strong>Wall shear stress.</strong> Line integral convolution shows the direction of shear on the wall; colour shows its magnitude.</figcaption>
+          </figure>
+          <div class="motion-note">
+            <h3>How these are made</h3>
+            <p>
+              Each geometry is reconstructed from anonymised CT scans, meshed, and solved in SimVascular over several
+              cardiac cycles. A measured infrarenal waveform drives the inlet, and three-element Windkessel (RCR) outlets,
+              tuned with a 0D–1D model, set realistic pressures. Results are post-processed in ParaView.
+            </p>
+            <button class="figure-button workflow" type="button" data-lightbox="assets/images/cvet_workflow.webp" data-caption="Workflow: 3D reconstruction, 0D–1D model, RCR tuning, mesh and solver in SimVascular, visualisation in ParaView.">
+              <img src="assets/images/cvet_workflow.webp" alt="Five-step workflow diagram from 3D reconstruction to visualisation" width="1200" height="316" loading="lazy" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Publications -->
+    <section class="section" id="publications" aria-labelledby="pub-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="pub-title">Publications and talks</h2>
+          <p>Journal articles link to their DOI. Use the filters or search to narrow the list.</p>
+        </div>
+
+        <div class="pub-tools">
+          <div class="pub-filters" role="group" aria-label="Filter by type">
+            <button type="button" class="pub-filter" data-filter="all" aria-pressed="true">All <span class="count"></span></button>
+            <button type="button" class="pub-filter" data-filter="journal" aria-pressed="false"><i class="dot dot-journal"></i>Journal articles <span class="count"></span></button>
+            <button type="button" class="pub-filter" data-filter="book" aria-pressed="false"><i class="dot dot-book"></i>Book chapters <span class="count"></span></button>
+            <button type="button" class="pub-filter" data-filter="conf" aria-pressed="false"><i class="dot dot-conf"></i>Conferences <span class="count"></span></button>
+            <button type="button" class="pub-filter" data-filter="talk" aria-pressed="false"><i class="dot dot-talk"></i>Invited talks <span class="count"></span></button>
+          </div>
+          <label class="pub-search">
+            <span class="visually-hidden">Search publications</span>
+            <input type="search" id="pub-search" placeholder="Search titles, authors, venues" autocomplete="off" />
+          </label>
+        </div>
+
+        <div id="pub-list" class="pub-list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- CV -->
+    <section class="section section-tint" id="cv" aria-labelledby="cv-title">
+      <div class="wrap">
+        <div class="section-head section-head-row">
+          <div>
+            <h2 id="cv-title">Background</h2>
+            <p>Education, positions, funding and service. The full CV has every detail.</p>
+          </div>
+          <a class="button" href="assets/CV_Spyridon_Katsoudas.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+        </div>
+
+        <div class="cv-grid">
+          <div class="cv-block">
+            <h3>Education and positions</h3>
+            <ol class="timeline">
+              <li>
+                <span class="when">Oct 2026</span>
+                <div>
+                  <strong>Erasmus+ short-term research stay</strong>
+                  <span class="where">DIMEAS, Politecnico di Torino, Italy</span>
+                  <p>Thrombus growth in aneurysms and faster initialisation of patient-specific simulations, with
+                    <a href="https://scholar.google.com/citations?hl=en&amp;user=1QbyZ1gAAAAJ" target="_blank" rel="noopener">Prof. Umberto Morbiducci</a> and
+                    <a href="https://scholar.google.com/citations?hl=en&amp;user=Jogoxq0AAAAJ" target="_blank" rel="noopener">Assoc. Prof. Diego Gallo</a>.</p>
+                </div>
+              </li>
+              <li>
+                <span class="when">Jan 2026 – now</span>
+                <div>
+                  <strong>Quality Assurance Unit Assistant (MODIP)</strong>
+                  <span class="where">University of Ioannina</span>
+                  <p>Analysis of accreditation and evaluation reports from the Hellenic Authority for Higher Education for undergraduate, postgraduate and doctoral programmes.</p>
+                </div>
+              </li>
+              <li>
+                <span class="when">Mar – Jun 2025</span>
+                <div>
+                  <strong>Visiting doctoral researcher (Erasmus+ traineeship)</strong>
+                  <span class="where">DIMEAS, Politecnico di Torino, Italy</span>
+                  <p>Patient-specific multiscale modelling in SimVascular with the biomedical engineering team.</p>
+                </div>
+              </li>
+              <li>
+                <span class="when">Sep 2024 – now</span>
+                <div>
+                  <strong>PhD candidate</strong>
+                  <span class="where">Department of Mathematics, University of Ioannina</span>
+                  <p>Thesis: <em>Numerical solution in 3D biomedical applications with emphasis on turbulence utilising machine learning.</em></p>
+                </div>
+              </li>
+              <li>
+                <span class="when">Jun 2024</span>
+                <div>
+                  <strong>MSc in Applied Mathematics and Informatics</strong>
+                  <span class="where">University of Ioannina</span>
+                  <p>Thesis: <a href="https://olympias.lib.uoi.gr/jspui/handle/123456789/38155" target="_blank" rel="noopener"><em>Numerical solutions of turbulent flow in internal and external flows</em></a>.</p>
+                </div>
+              </li>
+              <li>
+                <span class="when">Sep 2022</span>
+                <div>
+                  <strong>BSc in Mathematics</strong>
+                  <span class="where">University of Ioannina</span>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="cv-side">
+            <div class="cv-block">
+              <h3>Research funding <span class="cv-total">€15,973 in total</span></h3>
+              <ul class="cv-list">
+                <li><strong>SAFE-AORTA PhD research grant, €13,200</strong>
+                  <span>Greece 2.0 – NextGenerationEU, competitive national call (TAEDR-0535983), Nov 2024 – Nov 2025</span></li>
+                <li><strong>Erasmus+ traineeship grant, €1,302</strong>
+                  <span>University of Ioannina and Politecnico di Torino, Mar – Jun 2025</span></li>
+                <li><strong>Erasmus+ mobility grant, €1,471</strong>
+                  <span>University of Ioannina and Politecnico di Torino, Oct 2026</span></li>
+              </ul>
+            </div>
+
+            <div class="cv-block">
+              <h3>Student supervision</h3>
+              <p class="cv-note">Co-supervised with Prof. M. Xenos, Department of Mathematics, University of Ioannina.</p>
+              <ul class="cv-list">
+                <li><strong>Michail Karantonis, MSc thesis</strong><span>Turbulence and intermittency</span></li>
+                <li><strong>Angelos Paparsenos, BSc thesis</strong><span>Numerical solutions of blood flow in stenotic arteries utilising machine learning</span></li>
+                <li><strong>Mariana Ntinopoulou, BSc thesis</strong><span>Mathematical modelling of large eddy simulation</span></li>
+              </ul>
+            </div>
+
+            <div class="cv-block">
+              <h3>Peer review and memberships</h3>
+              <ul class="cv-list">
+                <li><strong>Reviewer, 9 completed reviews</strong>
+                  <span><em>AIP Advances</em> (4), <em>Computer Methods in Biomechanics and Biomedical Engineering</em> (2), <em>Scientific Reports</em> (1), <em>BMC Medical Imaging</em> (1), <em>Archives of Computational Methods in Engineering</em> (1)</span></li>
+                <li><strong>IEEE student member, Engineering in Medicine and Biology Society</strong><span>Since July 2026</span></li>
+                <li><strong>Greek Association of Computational Mechanics (GRACM), student member</strong><span>Since July 2026</span></li>
+              </ul>
+            </div>
+
+            <div class="cv-block">
+              <h3>Tools and methods</h3>
+              <dl class="skills">
+                <div><dt>Programming</dt><dd>Python, MATLAB, Mathematica</dd></div>
+                <div><dt>CFD</dt><dd>SimVascular, ANSYS Fluent</dd></div>
+                <div><dt>Pre- and post-processing</dt><dd>ParaView, 3D Slicer, Meshmixer</dd></div>
+                <div><dt>Methods</dt><dd>Finite volume methods, turbulence modelling, machine learning for PDEs</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div>
+          <h2 id="contact-title">Contact</h2>
+          <p class="contact-lead">I'm open to collaborations in computational hemodynamics, vascular biomechanics, turbulence modelling and scientific machine learning.</p>
+        </div>
+        <dl class="contact-list">
+          <div><dt>Email</dt><dd><a href="mailto:spyroskatsoudas@gmail.com">spyroskatsoudas@gmail.com</a></dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+306983623134">+30 698 362 3134</a></dd></div>
+          <div><dt>Address</dt><dd>Department of Mathematics, University of Ioannina, Greece</dd></div>
+          <div><dt>Profiles</dt><dd>
+            <a href="https://scholar.google.gr/citations?user=XoU7ruMAAAAJ&amp;hl=el" target="_blank" rel="noopener">Google Scholar</a>,
+            <a href="https://orcid.org/0009-0006-7700-7261" target="_blank" rel="noopener">ORCID</a>,
+            <a href="https://www.scopus.com/authid/detail.uri?authorId=60246105400" target="_blank" rel="noopener">Scopus</a>,
+            <a href="https://www.linkedin.com/in/spyridon-katsoudas-6b776a258/" target="_blank" rel="noopener">LinkedIn</a>
+          </dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Spyridon Katsoudas. Patient geometries shown are anonymised reconstructions.</p>
+    </div>
+  </footer>
+
+  <!-- Project gallery -->
+  <dialog class="gallery" id="gallery" aria-labelledby="gallery-title">
+    <div class="gallery-head">
+      <div>
+        <p class="gallery-papers" id="gallery-papers"></p>
+        <h2 id="gallery-title"></h2>
+      </div>
+      <button class="close-button" type="button" data-close>Close</button>
+    </div>
+    <div class="gallery-grid" id="gallery-grid"></div>
+  </dialog>
+
+  <!-- Lightbox -->
+  <dialog class="lightbox" id="lightbox" aria-label="Enlarged figure">
+    <figure>
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <div class="lightbox-controls">
+      <button type="button" id="lightbox-prev" class="lb-nav">Previous</button>
+      <span id="lightbox-count"></span>
+      <button type="button" id="lightbox-next" class="lb-nav">Next</button>
+      <button type="button" class="close-button" data-close>Close</button>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

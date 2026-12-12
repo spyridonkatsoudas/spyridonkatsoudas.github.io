@@ -1,0 +1,16 @@
+# Spyridon Katsoudas – personal academic website
+
+Live at **https://spyridonkatsoudas.github.io**
+
+A static site (HTML, CSS and JavaScript, no build step) served by GitHub Pages.
+
+## Updating the site
+
+- **Text and sections:** edit `index.html`.
+- **Publications and talks:** edit the `PUBS` list near the top of `script.js`. Each entry has a type (`journal`, `book`, `conf`, `talk`), date, title, authors, venue and an optional DOI link.
+- **Figure galleries:** edit the `PROJECTS` list in `script.js`; images live in `assets/images` and animations in `assets/animations`.
+- **CV:** replace `assets/CV_Spyridon_Katsoudas.pdf` with a new file of the same name.
+
+Any change committed to the `main` branch goes live within a minute or two.
+
+Fonts (STIX Two Text and Instrument Sans) are self-hosted under the SIL Open Font License; see `assets/fonts`.
