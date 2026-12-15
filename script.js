@@ -244,6 +244,7 @@
       </div>`).join("");
   }
   renderPubs();
+  if (typeof window.initResearchNetwork === "function") window.initResearchNetwork(PUBS, ME);
 
   listEl.addEventListener("click", e => {
     const s = e.target.closest("[data-summary]");
@@ -376,6 +377,7 @@
   (function flow() {
     const canvas = $("#flow-canvas");
     const toggle = $("#flow-toggle");
+    const speed = $("#flow-speed");
     const wavePath = $("#flow-wave-path");
     const waveDot = $("#flow-wave-dot");
     if (!canvas || !canvas.getContext) return;
@@ -471,6 +473,7 @@
     let running = !reduceMotion;
     let visible = true;
     let last = 0;
+    let animationFrame = 0;
 
     function step(dtFrames) {
       const f = inflow(phase) / fMax;
@@ -538,16 +541,18 @@
     }
 
     function frame(now) {
+      animationFrame = 0;
       if (!running || !visible) { last = 0; return; }
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
       last = now;
-      phase = (phase + dt / PERIOD) % 1;
-      step(dt * 60);
+      const rate = speed ? Number(speed.value) : 1;
+      phase = (phase + dt * rate / PERIOD) % 1;
+      step(dt * 60 * rate);
       draw();
-      requestAnimationFrame(frame);
+      start();
     }
 
-    function start() { if (running && visible) requestAnimationFrame(frame); }
+    function start() { if (running && visible && !animationFrame) animationFrame = requestAnimationFrame(frame); }
 
     function prewarm(frames) {
       for (let i = 0; i < frames; i++) { phase = (phase + 1 / 60 / PERIOD) % 1; step(1); }

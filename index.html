@@ -16,6 +16,7 @@
   <link rel="preload" href="assets/fonts/stix-two-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/stix-two-text-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="enhancements.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -39,11 +40,12 @@
 
   <header class="site-header" id="site-header">
     <div class="wrap header-inner">
-      <a href="#top" class="wordmark">Spyridon Katsoudas</a>
+      <a href="#top" class="wordmark"><span class="wordmark-icon" aria-hidden="true">SK</span><span>Spyridon Katsoudas</span></a>
       <button class="menu-button" id="menu-button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <a href="#research">Research</a>
         <a href="#motion">Simulations</a>
+        <a href="#network">Network</a>
         <a href="#publications">Publications</a>
         <a href="#cv">CV</a>
         <a href="#contact">Contact</a>
@@ -57,7 +59,7 @@
     <section class="intro" id="top">
       <div class="wrap intro-grid">
         <div class="intro-text">
-          <h1>Spyridon Katsoudas</h1>
+          <h1>Spyridon<br />Katsoudas<span class="hero-period" aria-hidden="true">.</span></h1>
           <p class="intro-role">PhD candidate in Applied Mathematics, University of Ioannina</p>
           <p class="intro-bio">
             I simulate blood flow in patient-specific abdominal aortic aneurysms and study how the shape of a vessel
@@ -68,7 +70,8 @@
           </p>
           <div class="intro-actions">
             <a class="button button-solid" href="assets/CV_Spyridon_Katsoudas.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
-            <a class="button" href="mailto:spyroskatsoudas@gmail.com">Email me</a>
+            <a class="button" href="#network">Explore my research network <span aria-hidden="true">↗</span></a>
+            <a class="hero-email" href="mailto:spyroskatsoudas@gmail.com">Email me</a>
           </div>
           <ul class="profile-links" aria-label="Academic profiles">
             <li><a href="https://scholar.google.gr/citations?user=XoU7ruMAAAAJ&amp;hl=el" target="_blank" rel="noopener">Google Scholar</a></li>
@@ -77,7 +80,7 @@
             <li><a href="https://www.linkedin.com/in/spyridon-katsoudas-6b776a258/" target="_blank" rel="noopener">LinkedIn</a></li>
           </ul>
         </div>
-        <dl class="intro-facts">
+        <dl class="intro-facts" aria-label="Research at a glance">
           <div><dt>Journal articles</dt><dd>6</dd></div>
           <div><dt>Book chapters</dt><dd>5</dd></div>
           <div><dt>Conferences</dt><dd>8</dd></div>
@@ -85,10 +88,10 @@
         </dl>
       </div>
 
-      <figure class="flow-band" aria-labelledby="flow-caption">
+      <figure class="flow-band wrap" aria-labelledby="flow-caption">
+        <div class="flow-heading"><div><h2>Pulsatile flow</h2><p>An illustrative aneurysm flow model</p></div><div class="flow-controls"><label for="flow-speed">Speed</label><select id="flow-speed" aria-label="Animation playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><button class="flow-toggle" id="flow-toggle" type="button" aria-pressed="false">Pause</button></div></div>
         <canvas id="flow-canvas" role="img" aria-label="Animated particles flowing through a vessel with an aneurysmal bulge, pulsing with each heartbeat"></canvas>
-        <figcaption class="wrap flow-caption">
-          <button class="flow-toggle" id="flow-toggle" type="button" aria-pressed="false">Pause</button>
+        <figcaption class="flow-caption">
           <p id="flow-caption">
             Illustrative pulsatile flow through an aneurysmal segment. Tracers are coloured by speed; during diastole a
             recirculation zone forms inside the sac.
@@ -260,6 +263,66 @@
               <img src="assets/images/cvet_workflow.webp" alt="Five-step workflow diagram from 3D reconstruction to visualisation" width="1200" height="316" loading="lazy" />
             </button>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collaboration network: generated directly from PUBS in script.js -->
+    <section class="section network-section" id="network" aria-labelledby="network-title">
+      <div class="wrap">
+        <div class="section-head network-head">
+          <div>
+            <h2 id="network-title">Research network</h2>
+            <p>Explore the connections between my publications and collaborators. Select any author or publication to discover the work we share.</p>
+          </div>
+          <div class="network-stats" aria-live="polite">
+            <div><strong id="network-paper-count">—</strong><span>Outputs</span></div>
+            <div><strong id="network-author-count">—</strong><span>Co-authors</span></div>
+          </div>
+        </div>
+        <div class="network-card">
+          <div class="network-toolbar">
+            <label>Research outputs
+              <select id="network-scope">
+                <option value="journal">Journal articles</option>
+                <option value="book">Book chapters</option>
+                <option value="journal,book">Articles &amp; chapters</option>
+                <option value="conf">Conference presentations</option>
+                <option value="all">All research outputs</option>
+              </select>
+            </label>
+            <label>Year
+              <select id="network-year"><option value="all">All years</option></select>
+            </label>
+            <label class="network-find">Find author or output
+              <select id="network-select"><option value="me">All connections</option></select>
+            </label>
+          </div>
+          <div class="network-main">
+            <div class="network-visual">
+              <div class="network-visual-top">
+                <div class="network-legend" aria-label="Graph legend">
+                  <span><i class="legend-self"></i>Me</span>
+                  <span><i class="legend-person"></i>Co-author</span>
+                  <span><i class="legend-paper"></i>Output</span>
+                </div>
+                <div class="network-zoom" role="group" aria-label="Network zoom">
+                  <button type="button" id="network-minus" aria-label="Zoom out">−</button>
+                  <button type="button" id="network-plus" aria-label="Zoom in">+</button>
+                  <button type="button" id="network-reset" aria-label="Reset network view">Reset</button>
+                </div>
+              </div>
+              <div class="network-viewport" id="network-viewport" tabindex="0" aria-label="Scrollable research network">
+                <svg id="network-graph" viewBox="0 0 1000 650" role="group" aria-label="Interactive publication and co-author graph"></svg>
+              </div>
+              <p class="network-hint">Select a node or use the menu above. Drag nodes to rearrange; zoom or scroll to explore.</p>
+            </div>
+            <aside class="network-detail" id="network-detail" aria-live="polite">
+              <h3>Explore collaborations</h3>
+              <p>Choose an author or output to see related work.</p>
+            </aside>
+          </div>
+          <p class="network-source">Based on the publication list below; accepted chapters and conference presentations are included only when selected. Node size represents shared outputs for authors.</p>
         </div>
       </div>
     </section>
@@ -458,6 +521,7 @@
     </div>
   </dialog>
 
+  <script src="network.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

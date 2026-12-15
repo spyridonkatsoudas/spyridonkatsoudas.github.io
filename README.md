@@ -14,3 +14,10 @@ A static site (HTML, CSS and JavaScript, no build step) served by GitHub Pages.
 Any change committed to the `main` branch goes live within a minute or two.
 
 Fonts (STIX Two Text and Instrument Sans) are self-hosted under the SIL Open Font License; see `assets/fonts`.
+
+## Research network and visual design
+
+- The interactive network is generated automatically from `PUBS` in `script.js`. It includes journal articles, book chapters (including those marked accepted / in press), and conference presentations, with invited talks excluded.
+- Graph edges indicate authorship of a specific research output. Author nodes are sized by their number of outputs in the selected view.
+- The explicit `aliases` table in `network.js` normalises known abbreviated variants of the same co-author. Add aliases there if a future entry uses a different form. Different first initials are preserved.
+- `enhancements.css` contains the visual refresh and network layout. No third-party graph library or external API is required.
