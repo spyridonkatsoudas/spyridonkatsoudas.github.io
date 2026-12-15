@@ -381,8 +381,11 @@
     const speed = $("#flow-speed");
     const wavePath = $("#flow-wave-path");
     const waveDot = $("#flow-wave-dot");
+    const phaseSlider = $("#flow-phase");
+    const phaseReadout = $("#flow-readout");
     if (!canvas || !canvas.getContext) return;
     const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
     // Infrarenal inflow waveform, normalised to a peak of 1 (one cycle, t in [0,1))
     const G = (t, c, s) => Math.exp(-(((t - c) / s) ** 2));
@@ -457,14 +460,14 @@
     function resize() {
       const rect = canvas.getBoundingClientRect();
       W = Math.max(280, rect.width); H = Math.max(180, rect.height);
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      w0 = H * 0.185;
-      A = Math.min(1.25, (H * 0.45) / w0 - 1);
+      w0 = H * 0.155;
+      A = Math.min(1.25, (H * 0.39) / w0 - 1);
       xc = W * (W > 700 ? 0.56 : 0.5);
       sx = Math.max(56, Math.min(W * 0.13, 190));
-      lift = w0 * 0.32;
+      lift = w0 * 0.28;
       const n = Math.round(Math.min(1500, Math.max(420, (W * H) / 190)));
       particles = Array.from({ length: n }, () => { const p = {}; spawn(p, true); return p; });
     }
@@ -495,18 +498,53 @@
       }
     }
 
-    function drawWalls() {
-      ctx.fillStyle = "#ffffff";
+    // The projected depth of the cutaway is illustrative; the inner lumen and
+    // tracers use exactly the same width/centre and analytical stream function.
+    function vesselOutline(inset = 0, dy = 0) {
       ctx.beginPath();
-      for (let x = 0; x <= W; x += 4) ctx.lineTo(x, centre(x) - width(x));
-      for (let x = W; x >= 0; x -= 4) ctx.lineTo(x, centre(x) + width(x));
+      for (let x = 0; x <= W; x += 3) ctx.lineTo(x, centre(x) - width(x) - inset + dy);
+      ctx.lineTo(W, centre(W) - width(W) - inset + dy);
+      ctx.lineTo(W, centre(W) + width(W) + inset + dy);
+      for (let x = W; x >= 0; x -= 3) ctx.lineTo(x, centre(x) + width(x) + inset + dy);
+      ctx.lineTo(0, centre(0) + width(0) + inset + dy);
       ctx.closePath();
+    }
+    function drawWalls() {
+      const wall = Math.max(5, H * .025);
+      const depth = Math.max(6, H * .03);
+      // Back edge and lower wall create a readable section through a solid vessel.
+      ctx.fillStyle = "#99b0a7";
+      vesselOutline(wall, depth);
       ctx.fill();
-      ctx.strokeStyle = "#172033";
-      ctx.lineWidth = 1.25;
-      for (const s of [-1, 1]) {
+      ctx.strokeStyle = "#4e7067";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      const wallShade = ctx.createLinearGradient(0, H * .15, 0, H * .85);
+      wallShade.addColorStop(0, "#e1ece4");
+      wallShade.addColorStop(.55, "#b8cfc0");
+      wallShade.addColorStop(1, "#89a89a");
+      ctx.fillStyle = wallShade;
+      vesselOutline(wall);
+      ctx.fill();
+      ctx.strokeStyle = "#627e72";
+      ctx.stroke();
+      const lumen = ctx.createLinearGradient(0, H * .2, 0, H * .8);
+      lumen.addColorStop(0, "#f5f8f6");
+      lumen.addColorStop(.45, "#ffffff");
+      lumen.addColorStop(1, "#eff5f1");
+      ctx.fillStyle = lumen;
+      vesselOutline();
+      ctx.fill();
+      ctx.strokeStyle = "#45655d";
+      ctx.lineWidth = 1.15;
+      ctx.stroke();
+      // The visible vessel wall follows the same shape, with shallow depth and
+      // fine highlights along the rim rather than decorative texture.
+      for (const sign of [-1, 1]) {
         ctx.beginPath();
-        for (let x = 0; x <= W; x += 4) ctx.lineTo(x, centre(x) + s * width(x));
+        for (let x = 0; x <= W; x += 3) ctx.lineTo(x, centre(x)+sign*(width(x)+wall*.55));
+        ctx.strokeStyle = sign===-1 ? "#f5faf5" : "#7f9d90";
+        ctx.lineWidth = 1;
         ctx.stroke();
       }
     }
@@ -514,6 +552,9 @@
     function draw() {
       ctx.clearRect(0, 0, W, H);
       drawWalls();
+      ctx.save();
+      vesselOutline();
+      ctx.clip();
       ctx.lineCap = "round";
       ctx.lineWidth = W < 600 ? 1.2 : 1.5;
       const buckets = Array.from({ length: BINS }, () => []);
@@ -537,6 +578,12 @@
         }
       }
       ctx.globalAlpha = 1;
+      ctx.restore();
+      if (phaseSlider && !phaseSlider.matches(":active")) phaseSlider.value = String(Math.round(phase*1000));
+      if (phaseReadout) {
+        const pct = Math.round(phase*100), q = Math.round(100*inflow(phase)/fMax);
+        phaseReadout.textContent = pct + "% of cycle / inflow " + q + "% of peak";
+      }
       waveDot.setAttribute("cx", wx(phase).toFixed(1));
       waveDot.setAttribute("cy", wy(inflow(phase)).toFixed(1));
     }
@@ -559,17 +606,35 @@
       for (let i = 0; i < frames; i++) { phase = (phase + 1 / 60 / PERIOD) % 1; step(1); }
     }
 
-    toggle.addEventListener("click", () => {
-      running = !running;
+    function setRunning(value) {
+      running = value;
       toggle.textContent = running ? "Pause" : "Play";
       toggle.setAttribute("aria-pressed", String(!running));
+      last = 0;
       start();
-    });
-    if (!running) { toggle.textContent = "Play"; toggle.setAttribute("aria-pressed", "true"); }
+    }
+    toggle.addEventListener("click", () => setRunning(!running));
+    if (!running) setRunning(false);
+    if (phaseSlider) {
+      let pending = 0;
+      phaseSlider.addEventListener("input", () => {
+        setRunning(false);
+        phase = Number(phaseSlider.value) / 1000;
+        phaseSlider.setAttribute("aria-valuetext", Math.round(phase*100) + "% of cardiac cycle");
+        if (phaseReadout) phaseReadout.textContent = Math.round(phase*100) + "% of cycle / inflow " + Math.round(100*inflow(phase)/fMax) + "% of peak";
+        if (!pending) pending = requestAnimationFrame(() => {
+          pending = 0;
+          if (running) return;
+          particles.forEach(p => spawn(p,true));
+          for (let i=0;i<20;i++) step(1);
+          draw();
+        });
+      });
+    }
 
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(entries => {
-        visible = entries[0].isIntersecting;
+        visible = entries[entries.length-1].isIntersecting;
         start();
       }).observe(canvas);
     }

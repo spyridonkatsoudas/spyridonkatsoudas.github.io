@@ -32,3 +32,15 @@ Local vector brand marks in `assets/profiles/` are from [Simple Icons](https://g
 ## Research updates
 
 - `research-updates.js` generates dated news items from `PUBS` and also contains the manually maintained `CAREER` list (research stays, funding, positions and memberships). Undated accepted chapters remain in the publication list rather than being assigned a fictitious date.
+
+## Design skills
+
+The scientific editorial design is documented in `DESIGN.md` and `PRODUCT.md`. Three repository-scoped skills are available under `.agents/skills/`:
+
+- [Hallmark](https://github.com/nutlope/hallmark): editorial composition, real material, and design gates.
+- [Anatomy](https://github.com/wheresryan22/anatomy): precise, model-driven technical illustrations.
+- [Impeccable](https://github.com/pbakaus/impeccable): typography, hierarchy, accessibility, and responsive verification.
+
+Each contains a project-specific operative `SKILL.md`, the upstream entry for provenance, relevant upstream reference documents, a license, and a pinned source snapshot. These are local instruction editions, not a full installation of upstream packages or their optional scripts. To use the complete CLI suites, follow the upstream repositories' installation instructions in a local Codex environment. None of the third-party toolkits runs on GitHub Pages.
+
+The illustrative vessel cutaway is driven by the existing analytical stream function in `script.js`. It includes playback speed, pause and manual cardiac-cycle phase inspection; the published figures are independent research results.

@@ -15,8 +15,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="assets/fonts/stix-two-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/stix-two-text-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="enhancements.css?v=20261215b-collab" />
+  <link rel="stylesheet" href="styles.css?v=editorial-20261215" />
+  <link rel="stylesheet" href="enhancements.css?v=editorial-20261215" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -62,7 +62,7 @@
     <section class="intro" id="top">
       <div class="wrap intro-grid">
         <div class="intro-text">
-          <h1>Spyridon<br />Katsoudas<span class="hero-period" aria-hidden="true">.</span></h1>
+          <h1>Spyridon<br /> Katsoudas</h1>
           <p class="intro-role">PhD candidate in Applied Mathematics, University of Ioannina</p>
           <p class="intro-bio">
             I simulate blood flow in patient-specific abdominal aortic aneurysms and study how the shape of a vessel
@@ -73,7 +73,7 @@
           </p>
           <div class="intro-actions">
             <a class="button button-solid" href="assets/CV_Spyridon_Katsoudas.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
-            <a class="button" href="#network">Explore my research network</a>
+            <a class="button" href="#network">Explore research network</a>
             <a class="hero-email" href="mailto:spyroskatsoudas@gmail.com">Email me</a>
           </div>
           <ul class="profile-links profile-chips" aria-label="Academic and professional profiles">
@@ -85,6 +85,21 @@
             <li><a class="profile-chip" href="https://www.linkedin.com/in/spyridon-katsoudas-6b776a258/" target="_blank" rel="noopener"><span class="profile-logo"><img src="assets/profiles/linkedin.svg" alt="" width="22" height="22" /></span><span class="profile-chip-label">LinkedIn</span></a></li>
           </ul>
         </div>
+        <figure class="hero-plate">
+          <div class="hero-plate-images">
+            <button type="button" class="figure-button" data-lightbox="assets/images/pof_streamlines.webp" data-caption="Systolic velocity streamlines in a patient-specific abdominal aortic aneurysm (Physics of Fluids, 2026).">
+              <img src="assets/images/pof_streamlines.webp" alt="Systolic velocity streamlines in a patient-specific abdominal aortic aneurysm" width="762" height="1140" fetchpriority="high" />
+              <span>Velocity streamlines</span>
+            </button>
+            <button type="button" class="figure-button" data-lightbox="assets/images/pof_tawss.webp" data-caption="Time-averaged wall shear stress on the same aneurysm.">
+              <img src="assets/images/pof_tawss.webp" alt="Time-averaged wall shear stress map of the same aneurysm" width="762" height="1140" />
+              <span>Wall shear stress</span>
+            </button>
+          </div>
+          <figcaption><span>Patient-specific abdominal aortic aneurysm</span><a href="https://doi.org/10.1063/5.0315857" target="_blank" rel="noopener"><em>Physics of Fluids</em>, 2026</a></figcaption>
+        </figure>
+      </div>
+      <div class="wrap intro-bottom">
         <dl class="intro-facts" aria-label="Research at a glance">
           <div><dt>Journal articles</dt><dd>6</dd></div>
           <div><dt>Book chapters</dt><dd>5</dd></div>
@@ -93,28 +108,6 @@
         </dl>
       </div>
 
-      <figure class="flow-band wrap" aria-labelledby="flow-caption">
-        <div class="flow-heading"><div><h2>Pulsatile flow</h2><p>An illustrative aneurysm flow model</p></div><div class="flow-controls"><label for="flow-speed">Speed</label><select id="flow-speed" aria-label="Animation playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><button class="flow-toggle" id="flow-toggle" type="button" aria-pressed="false">Pause</button></div></div>
-        <canvas id="flow-canvas" role="img" aria-label="Animated particles flowing through a vessel with an aneurysmal bulge, pulsing with each heartbeat"></canvas>
-        <figcaption class="flow-caption">
-          <p id="flow-caption">
-            Illustrative pulsatile flow through an aneurysmal segment. Tracers are coloured by speed; during diastole a
-            recirculation zone forms inside the sac.
-          </p>
-          <div class="flow-legend" aria-hidden="true">
-            <span class="legend-label">slow</span>
-            <span class="colorbar"></span>
-            <span class="legend-label">fast</span>
-          </div>
-          <div class="flow-wave" aria-hidden="true">
-            <svg id="flow-wave" viewBox="0 0 160 52" width="160" height="52">
-              <path id="flow-wave-path" d="" />
-              <circle id="flow-wave-dot" r="3.2" cx="0" cy="0" />
-            </svg>
-            <span class="legend-label">inflow Q(t)</span>
-          </div>
-        </figcaption>
-      </figure>
     </section>
 
     <!-- Latest news & milestones. Dated research outputs are generated from PUBS. -->
@@ -266,6 +259,32 @@
           <h2 id="motion-title">Simulations in motion</h2>
           <p>Time-resolved results from three patient-specific aneurysms (B2-P1, B2-P6, B2-P7) over one cardiac cycle.</p>
         </div>
+              <figure class="flow-band" aria-labelledby="flow-caption">
+        <div class="flow-heading"><div><h2>Pulsatile flow</h2><p>Idealised vessel cutaway and cardiac cycle</p></div><div class="flow-controls"><label for="flow-speed">Speed</label><select id="flow-speed" aria-label="Animation playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><button class="flow-toggle" id="flow-toggle" type="button" aria-pressed="false">Pause</button></div></div>
+        <div class="flow-stage"><canvas id="flow-canvas" role="img" aria-label="Animated particles flowing through a vessel with an aneurysmal bulge, pulsing with each heartbeat"></canvas><noscript><style>#flow-canvas,.flow-phase-control,.flow-controls,.flow-wave{display:none}</style><img src="assets/images/pof_streamlines.webp" alt="Published velocity streamlines from a patient-specific aneurysm" /></noscript></div>
+        <div class="flow-phase-control">
+          <div class="flow-phase-heading"><label for="flow-phase">Cardiac cycle</label><output id="flow-readout" for="flow-phase">0% of cycle</output></div>
+          <input type="range" id="flow-phase" min="0" max="1000" step="1" value="0" aria-label="Inspect cardiac cycle phase" />
+          <div class="flow-phase-ticks"><span>Start</span><span>50%</span><span>End</span></div>
+        </div>
+        <figcaption class="flow-caption">
+          <p id="flow-caption">
+            Illustrative pulsatile flow through an aneurysmal segment. Tracers are coloured by speed; recirculation forms inside the sac. Drag the cardiac-cycle slider to inspect a phase. This conceptual model is not patient-specific CFD.
+          </p>
+          <div class="flow-legend" aria-hidden="true">
+            <span class="legend-label">slow</span>
+            <span class="colorbar"></span>
+            <span class="legend-label">fast</span>
+          </div>
+          <div class="flow-wave" aria-hidden="true">
+            <svg id="flow-wave" viewBox="0 0 160 52" width="160" height="52">
+              <path id="flow-wave-path" d="" />
+              <circle id="flow-wave-dot" r="3.2" cx="0" cy="0" />
+            </svg>
+            <span class="legend-label">inflow Q(t)</span>
+          </div>
+        </figcaption>
+      </figure>
         <div class="motion-grid">
           <figure class="motion-item">
             <button class="figure-button" type="button" data-lightbox="assets/animations/aaa_3d_flow.webp" data-caption="Pulsatile velocity streamlines in three patient-specific aneurysms, synchronised with the inflow waveform.">
@@ -382,7 +401,7 @@
           </label>
         </div>
 
-        <div id="pub-list" class="pub-list" aria-live="polite"></div>
+        <div id="pub-list" class="pub-list" aria-live="polite"><noscript><p>Browse my complete publication record via <a href="https://scholar.google.gr/citations?user=XoU7ruMAAAAJ&amp;hl=en">Google Scholar</a> or download the <a href="assets/CV_Spyridon_Katsoudas.pdf">full CV</a>.</p></noscript></div>
       </div>
     </section>
 
@@ -557,7 +576,7 @@
   </dialog>
 
   <script src="research-updates.js?v=20261215b"></script>
-  <script src="network.js?v=20261215"></script>
-  <script src="script.js?v=20261215-collab"></script>
+  <script src="network.js?v=editorial-20261215"></script>
+  <script src="script.js?v=editorial-20261215"></script>
 </body>
 </html>

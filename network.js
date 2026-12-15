@@ -20,7 +20,7 @@
     "A. D. Giannoukas": "A. Giannoukas"
   };
   const labels = {journal:"Journal article", book:"Book chapter", conf:"Conference presentation"};
-  const colors = {journal:"#83b9fc", book:"#f5c57f", conf:"#f09d9d"};
+  const colors = {journal:"#85b0cc", book:"#d6b985", conf:"#d9a69b"};
   const prefix = {journal:"J",book:"B",conf:"C"};
   const plain = s => s.replace(/<[^>]*>/g, "");
   const element = (tag, cls, value) => {
@@ -71,7 +71,7 @@
       const b = element("button", "network-output-title", p.title);
       b.type = "button";
       b.addEventListener("click", () => choose(p.id));
-      row.append(b, element("span", "network-output-meta", p.code + " · " + p.date + " · " + plain(p.venue)));
+      row.append(b, element("span", "network-output-meta", p.code + " / " + p.date + " / " + plain(p.venue)));
       return row;
     }
     function authorButton(n) {
@@ -103,11 +103,11 @@
         n.papers.forEach(p => detail.append(paperButton(p)));
       } else {
         const p = n.paper;
-        detail.append(element("div","network-detail-label", p.code + " · " + labels[p.type]),
-          element("h3","",p.title), element("p","network-detail-lead", p.date + " · " + plain(p.venue)));
+        detail.append(element("div","network-detail-label", p.code + " / " + labels[p.type]),
+          element("h3","",p.title), element("p","network-detail-lead", p.date + " / " + plain(p.venue)));
         if (p.summary) detail.append(element("p","network-summary",p.summary));
         if (p.link) {
-          const a = element("a","network-original", p.link.includes("doi.org") ? "Open DOI ↗" : "Read article ↗");
+          const a = element("a","network-original", p.link.includes("doi.org") ? "Open DOI" : "Read article");
           a.href = p.link; a.target = "_blank"; a.rel = "noopener"; detail.append(a);
         }
         detail.append(element("h4","network-detail-label", plural(p.people.length, "co-author")));
@@ -116,7 +116,7 @@
         detail.append(chips);
       }
       if (selected !== "me") {
-        const back = element("button","network-back","← All connections");
+        const back = element("button","network-back","All connections");
         back.type = "button"; back.addEventListener("click", () => choose("me")); detail.append(back);
       }
     }
