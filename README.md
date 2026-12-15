@@ -24,6 +24,13 @@ Fonts (STIX Two Text and Instrument Sans) are self-hosted under the SIL Open Fon
 
 ## Profile badges
 
-Profile links are maintained in the intro and contact sections of `index.html`. The Web of Science link currently opens the researcher search page; replace it in both sections with the personal author-record URL after confirming the ResearcherID.
+Profile links are maintained in the intro and contact sections of `index.html`. The Web of Science badge links to the confirmed personal ResearcherID RND-5041-2026.
 
 Local vector brand marks in `assets/profiles/` are from [Simple Icons](https://github.com/simple-icons/simple-icons) (Google Scholar, ORCID, Scopus, Clarivate for Web of Science, ResearchGate and GitHub; recolored for identification) and [Font Awesome Free 6.7.2](https://fontawesome.com/license/free) (LinkedIn icon, CC BY 4.0, recolored). The logos are used solely to identify the relevant external services. Brand names and marks belong to their respective owners; use does not imply endorsement.
+
+
+## Research updates and international collaborations
+
+- `research-updates.js` generates dated news items from `PUBS` and also contains the manually maintained `CAREER` list (research stays, funding, positions and memberships). Undated accepted chapters remain in the publication list rather than being assigned a fictitious date.
+- The collaboration map contains selected institutional locations with sources recorded for each city. It distinguishes home institution, visiting research, and journal co-authorship affiliations. Coordinates locate city centres, not precise campus buildings.
+- Map outlines in `collaboration-map-data.js` are derived from [Natural Earth 1:110m admin-0 countries](https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/) (public domain). All map data and interactions are self-hosted.

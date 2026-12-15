@@ -245,6 +245,7 @@
   }
   renderPubs();
   if (typeof window.initResearchNetwork === "function") window.initResearchNetwork(PUBS, ME);
+  if (typeof window.initResearchUpdates === "function") window.initResearchUpdates(PUBS);
 
   listEl.addEventListener("click", e => {
     const s = e.target.closest("[data-summary]");
