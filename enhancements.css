@@ -212,3 +212,32 @@ h1,h2,h3,h4 {font-family:var(--serif);}
   .intro {background:white;color:var(--ink);padding:20px 0;}
   .intro-role,.intro-bio,.intro-facts dt,.intro-facts dd,.profile-links a {color:var(--ink);}
 }
+
+/* Academic and professional profile badges. Self-hosted vector brand marks. */
+.profile-chips {list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;}
+.profile-chips li {display:flex;min-width:0;}
+.profile-chips .profile-chip {
+  display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:5px 10px 5px 5px;
+  border:1px solid #6b9299;border-radius:10px;text-decoration:none;line-height:1.13;
+  color:#e7f6f5;background:#ffffff0b;transition:background .18s,border-color .18s,transform .18s;
+}
+.profile-chips .profile-chip:hover {background:#ffffff20;border-color:#b1eee4;color:#fff;transform:translateY(-2px);text-decoration:none;}
+.profile-chip-label {display:flex;flex-direction:column;gap:3px;font-size:.82rem;font-weight:600;white-space:nowrap;}
+.profile-chip-label small {font-size:.64rem;line-height:1.1;font-weight:400;color:#c3dcdc;}
+.profile-logo {width:32px;height:32px;min-width:32px;display:grid;place-items:center;background:#fff;border-radius:7px;box-shadow:0 1px 5px #102b3820;}
+.profile-logo img {width:22px;height:22px;object-fit:contain;display:block;}
+.profile-chips .profile-chip:focus-visible {outline-offset:3px;}
+.contact-profile-chips {margin:0;}
+.contact-profile-chips .profile-chip {border-color:var(--rule);background:#fff;color:var(--ink);box-shadow:0 2px 6px #102b3808;}
+.contact-profile-chips .profile-chip:hover {background:var(--tint);border-color:#8fb9b5;color:var(--blue-deep);}
+.contact-profile-chips .profile-chip-label small {color:var(--ink-soft);}
+.contact-profile-chips .profile-logo {box-shadow:none;background:#f7fafa;}
+@media (max-width:780px) {
+  .profile-chips {gap:6px;}
+  .profile-chips .profile-chip {padding:4px 8px 4px 4px;min-height:40px;gap:6px;}
+  .profile-chip-label {font-size:.79rem;}
+}
+@media print {
+  .profile-chips .profile-chip {background:#fff;color:var(--ink);border-color:var(--rule);}
+  .profile-chip-label small {color:var(--ink-soft);}
+}

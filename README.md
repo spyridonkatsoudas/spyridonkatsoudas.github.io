@@ -21,3 +21,9 @@ Fonts (STIX Two Text and Instrument Sans) are self-hosted under the SIL Open Fon
 - Graph edges indicate authorship of a specific research output. Author nodes are sized by their number of outputs in the selected view.
 - The explicit `aliases` table in `network.js` normalises known abbreviated variants of the same co-author. Add aliases there if a future entry uses a different form. Different first initials are preserved.
 - `enhancements.css` contains the visual refresh and network layout. No third-party graph library or external API is required.
+
+## Profile badges
+
+Profile links are maintained in the intro and contact sections of `index.html`. The Web of Science link currently opens the researcher search page; replace it in both sections with the personal author-record URL after confirming the ResearcherID.
+
+Local vector brand marks in `assets/profiles/` are from [Simple Icons](https://github.com/simple-icons/simple-icons) (Google Scholar, ORCID, Scopus, Clarivate for Web of Science, ResearchGate and GitHub; recolored for identification) and [Font Awesome Free 6.7.2](https://fontawesome.com/license/free) (LinkedIn icon, CC BY 4.0, recolored). The logos are used solely to identify the relevant external services. Brand names and marks belong to their respective owners; use does not imply endorsement.
